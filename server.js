@@ -106,6 +106,25 @@ app.get('/api/me', kreverInnlogging, (req, res) => {
 });
 
 
+function kreverInnloggingSide(req, res, next) {
+    if (!req.session.brukerId) {
+        return res.redirect('/login.html');
+    }
+    next();
+}
+
+app.get('/app', kreverInnloggingSide, (req, res) => {
+    res.sendFile(path.join(__dirname, 'app', 'index.html'));
+});
+
+app.get('/', (req, res) => {
+    if (req.session.brukerId) {
+        return res.redirect('/app');
+    }
+    res.redirect('/login.html');
+});
+
+
 app.post('/api/logout', (req, res) => {
     req.session.destroy((err) => {
         if (err) {
@@ -140,12 +159,22 @@ app.post('/api/utfort', kreverInnlogging, (req, res) => {
     });
 });
 
-app.get('/api/statestikk', kreverInnlogging, (req, res) => {
-    const {aktivGruppeId} = req.body;
+app.get('/api/statistikk', kreverInnlogging, (req, res) => {
+    const aktivGruppeId = req.session.aktivGruppeId;
     if (!aktivGruppeId) {
-        res.status(400).json ({feil: 'Ingen aktiv gruppe valgt'});
+        return res.status(400).json ({feil: 'Ingen aktiv gruppe valgt'});
     }
-    const statestikk = db.prepare(`SELECT b.Brukernavn, `)
+    const statestikk = db.prepare(`SELECT b.Brukernavn, count(fo.ID) as Antall FROM Brukere b
+        LEFT JOIN Gruppe_Medlemmer gm ON b.Bruker_ID = gm.Bruker_ID
+        LEFT JOIN Grupper g ON gm.Gruppe_ID = g.Gruppe_ID
+        LEFT JOIN FullforteOppgaver fo 
+        ON g.Gruppe_ID = fo.Gruppe_ID 
+        AND b.Bruker_ID = fo.Bruker_ID
+        WHERE gm.Gruppe_ID = ?
+        GROUP BY b.Bruker_ID
+        ORDER BY Antall DESC`).all(aktivGruppeId)
+    
+    res.json(statestikk)
 })
 
 

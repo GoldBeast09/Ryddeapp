@@ -20,8 +20,7 @@ loginForm.addEventListener('submit', async (event) => {
         const data = await response.json();
 
         if (response.ok) {
-            // Sender brukeren videre til hovedsiden når innloggingen er godkjent
-            window.location.href = '/index.html';
+            window.location.href = '/app';
         } else {
             feilmelding.textContent = data.feil || 'Noe gikk galt ved innlogging.';
         }
