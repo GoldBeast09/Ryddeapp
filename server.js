@@ -124,6 +124,9 @@ app.get('/', (req, res) => {
     res.redirect('/login.html');
 });
 
+app.get('/profil', kreverInnloggingSide, (req, res) => {
+    res.sendFile(path.join(__dirname, 'app', 'profil.html'));
+});
 
 app.post('/api/logout', (req, res) => {
     req.session.destroy((err) => {

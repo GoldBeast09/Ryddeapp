@@ -1,11 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Ryddeapp</title>
+    <script src="https://kit.fontawesome.com/3a5fee0eff.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
 </head>
 <body>
-    <h1>TEST</h1>
+    <header class="toppbar">
+        <div class="toppbar-tittel">
+            <h1>Ryddeapp</h1>
+            <p id="aktivGruppe" class="aktiv-gruppe">Laster gruppe...</p>
+        </div>
+        <div class="toppbar-handlinger">
+            <a href="/profil" id="profil" class="ikon-knapp" aria-label="Profil">
+                <i class="fa-solid fa-circle-user"></i>
+            </a>
+            <button id="loggUtKnapp" class="sekundaer-knapp">Logg ut</button>
+        </div>
+    </header>
+
+    <main class="hoved-container">
+        <!-- Seksjon 1: Statistikk over antall oppgaver per familiemedlem -->
+        <section class="kort">
+            <h2>Statistikk</h2>
+            <ul id="statistikkListe" class="statistikk-liste">
+                <!-- Fylles ut av app.js -->
+            </ul>
+        </section>
+
+        <!-- Seksjon 2: Liste med oppgaver (kun tittel først, klikk for detaljer) -->
+        <section class="kort">
+            <h2>Oppgaver</h2>
+            <p id="statusMelding" class="status-melding"></p>
+            <div id="oppgaveListe" class="oppgave-liste">
+                <!-- Fylles ut av app.js med <details>-elementer -->
+            </div>
+        </section>
+    </main>
 </body>
 </html>
