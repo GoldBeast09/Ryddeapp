@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS Brukere (
     Passord_Hash TEXT NOT NULL,
     Navn TEXT NOT NULL
 );
-INSERT INTO Brukere (Bruker_ID, Brukernavn, Passord_Hash, Navn) VALUES (1, 'Kari', '$2b$10$JlwkjRfCIO0rsCQ0k/BHQ.kjJtlqM/RtXXvu5AXqkllEnhesJjvYO', 'Kari Nordmann');
+INSERT INTO Brukere (Bruker_ID, Brukernavn, Passord_Hash, Navn) VALUES (1, 'Kari', '$2b$10$JlwkjRfCIO0rsCQ0k/BHQ.kjJtlqM/RtXXvu5AXqkllEnhesJjvYO', 'Kari Nordmann'); -- passord: passord123
 INSERT INTO Brukere (Bruker_ID, Brukernavn, Passord_Hash, Navn) VALUES (2, 'Per', 'MIDLERTIDIG_HASH_PER', 'Per Nordmann');
 INSERT INTO Brukere (Bruker_ID, Brukernavn, Passord_Hash, Navn) VALUES (3, 'Ola', 'MIDLERTIDIG_HASH_OLA', 'Ola Nordmann');
 INSERT INTO Brukere (Bruker_ID, Brukernavn, Passord_Hash, Navn) VALUES (4, 'Line', 'MIDLERTIDIG_HASH_LINE', 'Line Nordmann');
