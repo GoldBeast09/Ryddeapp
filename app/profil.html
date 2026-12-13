@@ -1,11 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Profil – Ryddeapp</title>
+    <script src="https://kit.fontawesome.com/3a5fee0eff.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/profil.js" defer></script>
 </head>
 <body>
-    <h1>Profil</h1>
+    <header class="toppbar">
+        <div class="toppbar-tittel">
+            <h1>Min profil</h1>
+            <p id="profilNavn" class="aktiv-gruppe">Laster profil...</p>
+        </div>
+        <div class="toppbar-handlinger">
+            <a href="/app" class="sekundaer-knapp" style="text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i> Tilbake
+            </a>
+        </div>
+    </header>
+
+    <main class="hoved-container">
+        <!-- Seksjon 1: Dine grupper og bytte av aktiv gruppe -->
+        <section class="kort">
+            <h2>Mine grupper</h2>
+            <p id="gruppeStatus" class="status-melding"></p>
+            <ul id="gruppeListe" class="statistikk-liste">
+                <!-- Fylles ut av profil.js med gruppene brukeren er med i -->
+            </ul>
+        </section>
+
+        <!-- Seksjon 2: Din personlige statistikk -->
+        <section class="kort">
+            <h2>Din statistikk</h2>
+            <ul id="personligStatistikk" class="statistikk-liste">
+                <li>
+                    <span>Totalt utførte oppgaver</span>
+                    <span id="totaltAntall" class="statistikk-tall">0</span>
+                </li>
+                <li>
+                    <span>Utførte oppgaver i aktiv gruppe</span>
+                    <span id="aktivGruppeAntall" class="statistikk-tall">0</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Seksjon 3: Logg ut -->
+        <section class="kort">
+            <button id="loggUtKnapp" style="width: 100%; background-color: #c53030;">
+                Logg ut
+            </button>
+        </section>
+    </main>
 </body>
 </html>

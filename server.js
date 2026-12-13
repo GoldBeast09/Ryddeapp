@@ -180,6 +180,55 @@ app.get('/api/statistikk', kreverInnlogging, (req, res) => {
     res.json(statestikk)
 })
 
+app.post('/api/bytt-gruppe', kreverInnlogging, (req, res) => {
+    const { gruppeId } = req.body;
+    if (!gruppeId) {
+        return res.status(400).json({ feil: 'gruppeId mangler' });
+    }
+
+    const medlemskap = db.prepare(`
+        SELECT Gruppe_ID 
+        FROM Gruppe_Medlemmer 
+        WHERE Bruker_ID = ? AND Gruppe_ID = ?
+    `).get(req.session.brukerId, gruppeId);
+
+    if (!medlemskap) {
+        return res.status(403).json({ feil: 'Du har ikke tilgang til denne gruppen.' });
+    }
+
+    req.session.aktivGruppeId = Number(gruppeId);
+
+    res.json({
+        melding: 'Aktiv gruppe oppdatert!',
+        aktivGruppeId: req.session.aktivGruppeId
+    });
+});
+
+app.get('/api/min-statistikk', kreverInnlogging, (req, res) => {
+    const brukerId = req.session.brukerId;
+    const aktivGruppeId = req.session.aktivGruppeId;
+
+    const totaltRad = db.prepare(`
+        SELECT COUNT(*) AS totalt 
+        FROM FullforteOppgaver 
+        WHERE Bruker_ID = ?
+    `).get(brukerId);
+
+    let aktivGruppeAntall = 0;
+    if (aktivGruppeId) {
+        const gruppeRad = db.prepare(`
+            SELECT COUNT(*) AS antall 
+            FROM FullforteOppgaver 
+            WHERE Bruker_ID = ? AND Gruppe_ID = ?
+        `).get(brukerId, aktivGruppeId);
+        aktivGruppeAntall = gruppeRad.antall;
+    }
+
+    res.json({
+        totalt: totaltRad.totalt,
+        aktivGruppe: aktivGruppeAntall
+    });
+});
 
 app.listen(PORT, () => {
     console.log(`Server kjører på http://localhost:${PORT}`);
